@@ -2,6 +2,8 @@ package swingmvclab;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.io.FileInputStream;
@@ -9,7 +11,7 @@ import java.io.FileOutputStream;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.List;
-import javax.swing.JFrame;
+import javax.swing.*;
 
 /*
  * A megjelenítendõ ablakunk osztálya.
@@ -28,10 +30,49 @@ public class StudentFrame extends JFrame {
      * Itt hozzuk létre és adjuk hozzá az ablakunkhoz a különbözõ komponenseket
      * (táblázat, beviteli mezõ, gomb).
      */
+
+    private JTextField nameField;
+    private JTextField neptunField;
     private void initComponents() {
         this.setLayout(new BorderLayout());
-        
-        // ...
+
+        JTable table = new JTable(data);
+        table.setFillsViewportHeight(true);
+        JScrollPane scrollPane = new JScrollPane(table);
+        this.add(scrollPane, BorderLayout.CENTER);
+
+        JPanel bottomPanel = new JPanel();
+
+        JLabel nameLabel = new JLabel("Név:");
+        nameField = new JTextField(20);
+
+        JLabel neptunLabel = new JLabel("Neptun:");
+        neptunField = new JTextField(6);
+
+        JButton addButton = new JButton("Felvesz");
+
+        bottomPanel.add(nameLabel);
+        bottomPanel.add(nameField);
+        bottomPanel.add(neptunLabel);
+        bottomPanel.add(neptunField);
+        bottomPanel.add(addButton);
+
+        this.add(bottomPanel, BorderLayout.SOUTH);
+
+        addButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String name = nameField.getText();
+                String neptun = neptunField.getText();
+
+                if (!name.isEmpty() && !neptun.isEmpty()) {
+                    data.addStudent(name, neptun);
+                    // Mez?k törlése
+                    nameField.setText("");
+                    neptunField.setText("");
+                }
+            }
+        });
     }
 
     /*
@@ -72,6 +113,8 @@ public class StudentFrame extends JFrame {
         setMinimumSize(new Dimension(500, 200));
         initComponents();
     }
+
+
 
     /*
      * A program belépési pontja.
